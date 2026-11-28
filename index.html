@@ -12,10 +12,10 @@
   <meta property="og:description" content="Penna river sand, red bricks, cement blocks, and crushed gravel in Kavali & SPSR Nellore district. Direct supply by Erla Ravi.">
   <meta property="og:type" content="website">
   
-  <!-- Google Fonts: Fraunces & Instrument Sans -->
+  <!-- Google Fonts: Fraunces & Instrument Sans (Always), Noto Serif/Sans Telugu loaded for Telugu mode -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- LocalBusiness Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -23,10 +23,12 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Sri Vigneswara Material Supply",
+    "alternateName": "శ్రీ వినేశ్వర మెటీరియల్ సప్లై",
     "image": "",
     "founder": {
       "@type": "Person",
-      "name": "Erla Ravi"
+      "name": "Erla Ravi",
+      "alternateName": "ఎర్ల రవి"
     },
     "telephone": ["+919963192134", "+919440210294"],
     "address": {
@@ -76,6 +78,8 @@
       /* Typography */
       --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
       --font-body: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-telugu-serif: 'Noto Serif Telugu', Georgia, serif;
+      --font-telugu-sans: 'Noto Sans Telugu', 'Instrument Sans', sans-serif;
 
       /* Metrics */
       --max-width: 1160px;
@@ -88,6 +92,19 @@
 
       /* Sticky Bar Clearance */
       --mobile-bar-height: 72px;
+    }
+
+    /* Telugu Mode Typography Enhancements */
+    html[lang="te"] {
+      font-family: var(--font-telugu-sans);
+    }
+    html[lang="te"] h1,
+    html[lang="te"] h2,
+    html[lang="te"] h3,
+    html[lang="te"] .docket-title,
+    html[lang="te"] .stamp-text {
+      font-family: var(--font-telugu-serif);
+      letter-spacing: normal;
     }
 
     /* Base Reset & Accessibility */
@@ -1752,22 +1769,34 @@
         </div>
         <div class="brand-text-wrap">
           <span class="brand-primary">Sri Vigneswara Material Supply</span>
-          <span class="brand-sub">Kavali · SPSR Nellore District</span>
+          <span class="brand-sub">శ్రీ వినేశ్వర మెటీరియల్ సప్లై · Kavali</span>
         </div>
       </a>
 
       <!-- Navigation Links -->
       <nav class="header-nav" role="navigation" aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="#materials">Materials</a></li>
-          <li><a href="#ordering">Ordering</a></li>
-          <li><a href="#delivery">Delivery</a></li>
-          <li><a href="#enquiry">Enquiry</a></li>
+          <li><a href="#materials" data-i18n="navMaterials">Materials</a></li>
+          <li><a href="#ordering" data-i18n="navOrdering">Ordering</a></li>
+          <li><a href="#delivery" data-i18n="navDelivery">Delivery</a></li>
+          <li><a href="#enquiry" data-i18n="navEnquiry">Enquiry</a></li>
         </ul>
       </nav>
 
-      <!-- Direct Call Pill -->
+      <!-- Language Toggle & Direct Call Pill -->
       <div class="header-actions">
+        <!-- Language Switcher -->
+        <button id="langToggleBtn" class="lang-toggle-btn" aria-label="Switch between English and Telugu" title="Switch Language">
+          <span id="pillEn" class="lang-pill active">
+            <span class="lang-text-desktop">English</span>
+            <span class="lang-text-mobile">EN</span>
+          </span>
+          <span id="pillTe" class="lang-pill">
+            <span class="lang-text-desktop">తెలుగు</span>
+            <span class="lang-text-mobile">తె</span>
+          </span>
+        </button>
+
         <!-- Call Pill (Desktop) -->
         <a href="tel:+919963192134" class="header-call-pill" title="Call Primary Number">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1795,7 +1824,8 @@
           </div>
 
           <h1 id="heroMainTitle" class="hero-title">
-            <span>Screened Penna River Sand, Red Bricks & Crushed Gravel.</span>
+            <span data-i18n="heroTitle">Screened Penna River Sand, Red Bricks & Crushed Gravel.</span>
+            <span class="hero-title-te" data-i18n="heroTitleTe">పెన్నా నది ఇసుక · ఎరుపు ఇటుకలు · కంకర రాళ్లు</span>
           </h1>
 
           <p class="hero-lead" data-i18n="heroLead">
@@ -1879,8 +1909,8 @@
                 <span class="docket-val" data-i18n="docketVehiclesVal">Tractor / 6-W / 10-W Tipper</span>
               </div>
               <div class="docket-row">
-                <span class="docket-label">Proprietor / Dispatcher</span>
-                <span class="docket-val">Erla Ravi</span>
+                <span class="docket-label" data-i18n="docketProprietorLabel">Proprietor / Dispatcher</span>
+                <span class="docket-val">Erla Ravi (ఎర్ల రవి)</span>
               </div>
             </div>
 
@@ -1920,7 +1950,9 @@
           <div class="owner-avatar" aria-hidden="true">ER</div>
           <div>
             <div class="owner-info-title">
-              <span>Erla Ravi, Proprietor</span>
+              <span data-i18n="familyOwnerTitle">Erla Ravi, Proprietor</span>
+              <span style="color: var(--color-laterite); font-weight: normal;"> / </span>
+              <span data-i18n="familyOwnerTe">ఎర్ల రవి, యజమాని</span>
             </div>
             <div class="owner-info-sub" data-i18n="familyCredSub">
               Local material supply trusted across Kavali & SPSR Nellore district. Direct yard contact.
@@ -1977,7 +2009,8 @@
             <!-- Material Details -->
             <div class="material-info">
               <h3 id="mat1Title" class="material-name">
-                <span>Penna River Sand</span>
+                <span data-i18n="mat1Name">Penna River Sand</span>
+                <span class="material-name-te" data-i18n="mat1Te"> (పెన్నా నది ఇసుక)</span>
               </h3>
               <p class="material-desc" data-i18n="mat1Desc">
                 Directly sourced from the Penna river bed. Professionally screened to eliminate clay lumps, organic debris, and oversized gravel. Premium natural coarse sand ideal for concrete RCC slab casting, beam foundation, plastering, and masonry work.
@@ -2021,7 +2054,8 @@
             <!-- Material Details -->
             <div class="material-info">
               <h3 id="mat2Title" class="material-name">
-                <span>Red Bricks & Cement Blocks</span>
+                <span data-i18n="mat2Name">Red Bricks & Cement Blocks</span>
+                <span class="material-name-te" data-i18n="mat2Te"> (ఎరుపు ఇటుకలు · సిమెంట్ బ్లాక్స్)</span>
               </h3>
               <p class="material-desc" data-i18n="mat2Desc">
                 Evenly kiln-burnt table-moulded red clay bricks with crisp edges and distinct ringing bell sound. High-density solid cement blocks and hollow concrete blocks with high compressive strength for load-bearing and partition walls.
@@ -2065,7 +2099,8 @@
             <!-- Material Details -->
             <div class="material-info">
               <h3 id="mat3Title" class="material-name">
-                <span>Gravel & Pebble Stones</span>
+                <span data-i18n="mat3Name">Gravel & Pebble Stones</span>
+                <span class="material-name-te" data-i18n="mat3Te"> (కంకర & గులక రాళ్లు)</span>
               </h3>
               <p class="material-desc" data-i18n="mat3Desc">
                 Crusher-broken hard blue metal granite aggregates accurately graded into 6mm (for mosaic/precast), 12mm (for columns/lintels), and 20mm (standard RCC slab casting). Natural river pebble stones for flooring, pathway beds, and drainage filtration.
@@ -2263,14 +2298,14 @@
               <div class="form-field">
                 <label for="clientMaterial" class="form-label" data-i18n="labelMaterial">Required Material *</label>
                 <select id="clientMaterial" name="material" class="form-select" required>
-                  <option value="Penna River Sand (Screened)">Penna River Sand (Screened)</option>
-                  <option value="Red Bricks (Kiln Burnt)">Red Bricks (Kiln Burnt)</option>
-                  <option value="Cement Blocks (Solid / Hollow)">Cement Blocks (Solid / Hollow)</option>
-                  <option value="Gravel 20mm (RCC Slab)">Crushed Gravel 20mm (RCC Slab)</option>
-                  <option value="Gravel 12mm (Pillars / Beams)">Crushed Gravel 12mm (Pillars / Beams)</option>
-                  <option value="Gravel 6mm (Precast / Mosaic)">Crushed Gravel 6mm (Precast / Mosaic)</option>
-                  <option value="River Pebble Stones">River Pebble Stones</option>
-                  <option value="Multiple Materials / Mixed">Multiple Materials / Mixed Requirement</option>
+                  <option value="Penna River Sand (Screened)" data-i18n="optSand">Penna River Sand (Screened / పెన్నా నది ఇసుక)</option>
+                  <option value="Red Bricks (Kiln Burnt)" data-i18n="optBricks">Red Bricks (ఎరుపు ఇటుకలు)</option>
+                  <option value="Cement Blocks (Solid / Hollow)" data-i18n="optBlocks">Cement Blocks (సిమెంట్ బ్లాక్స్)</option>
+                  <option value="Gravel 20mm (RCC Slab)" data-i18n="optGravel20">Crushed Gravel 20mm (స్లాబ్ కంకర)</option>
+                  <option value="Gravel 12mm (Pillars / Beams)" data-i18n="optGravel12">Crushed Gravel 12mm (పిల్లర్ కంకర)</option>
+                  <option value="Gravel 6mm (Precast / Mosaic)" data-i18n="optGravel6">Crushed Gravel 6mm (చిన్న కంకర)</option>
+                  <option value="River Pebble Stones" data-i18n="optPebbles">River Pebble Stones (గులక రాళ్లు)</option>
+                  <option value="Multiple Materials / Mixed" data-i18n="optMixed">Multiple Materials / Mixed Requirement</option>
                 </select>
               </div>
 
@@ -2349,8 +2384,9 @@
       <!-- Brand & Owner Bio -->
       <div class="footer-brand">
         <div class="footer-brand-title">Sri Vigneswara Material Supply</div>
-        <p class="footer-owner">
-          Proprietor: Erla Ravi. Supplying reliable Penna river sand, bricks, cement blocks, and concrete aggregates for residential, commercial, and government civil works across Kavali and SPSR Nellore district.
+        <div class="footer-brand-title-te">శ్రీ వినేశ్వర మెటీరియల్ సప్లై</div>
+        <p class="footer-owner" data-i18n="footerOwnerBio">
+          Proprietor: Erla Ravi (ఎర్ల రవి). Supplying reliable Penna river sand, bricks, cement blocks, and concrete aggregates for residential, commercial, and government civil works across Kavali and SPSR Nellore district.
         </p>
       </div>
 
@@ -2396,7 +2432,7 @@
         &copy; 2026 Sri Vigneswara Material Supply. All rights reserved.
       </div>
       <div>
-        <span>Owner: Erla Ravi, Proprietor</span> · Kavali, SPSR Nellore Dt.
+        <span data-i18n="footerOwnerSignature">Owner: Erla Ravi (ఎర్ల రవి, యజమాని)</span> · Kavali, SPSR Nellore Dt.
       </div>
     </div>
   </footer>
@@ -2420,11 +2456,360 @@
   </aside>
 
   <!-- ==========================================================================
-       INLINE CLIENT JAVASCRIPT: DOCKET DATE & WHATSAPP ORDER BUILDER
+       INLINE CLIENT JAVASCRIPT: BILINGUAL TRANSLATION & INTERACTION SYSTEM
        ========================================================================== -->
   <script>
     (function () {
       'use strict';
+
+      // -----------------------------------------------------------------------
+      // BILINGUAL TRANSLATION DICTIONARY
+      // -----------------------------------------------------------------------
+      const translations = {
+        en: {
+          navMaterials: "Materials",
+          navOrdering: "Ordering",
+          navDelivery: "Delivery",
+          navEnquiry: "Enquiry",
+
+          heroLocationBadge: "Kavali Yard · Penna River Basin Direct Supply",
+          heroTitle: "Screened Penna River Sand, Red Bricks & Crushed Gravel.",
+          heroTitleTe: "పెన్నా నది ఇసుక · ఎరుపు ఇటుకలు · కంకర రాళ్లు",
+          heroLead: "Direct dispatch from Kavali across SPSR Nellore district. Silt-free river sand, table-moulded kiln bricks, solid cement blocks, and precision-graded granite aggregates for construction sites.",
+          heroBadgeSand: "100% Penna River Bed",
+          heroBadgeWeight: "Weighbridge Certified",
+          heroBadgeDelivery: "Tractor & Tipper Dispatch",
+          ctaCallPrimary: "Call 99631 92134",
+          ctaWhatsApp: "WhatsApp Order",
+
+          stampLoaded: "LOADED IN KAVALI",
+          stampSub: "SPSR NELLORE · PENNA BASIN",
+          docketTitle: "DISPATCH DOCKET",
+          docketSub: "Sri Vigneswara Material Supply · Yard Kavali",
+          docketSlipNo: "SLIP NO:",
+          docketDateLabel: "Dispatch Date",
+          docketOriginLabel: "Origin Yard",
+          docketSignatureLabel: "Signature Material",
+          docketSignatureVal: "Penna River Sand (Screened)",
+          docketVehiclesLabel: "Delivery Vehicles",
+          docketVehiclesVal: "Tractor / 6-W / 10-W Tipper",
+          docketProprietorLabel: "Proprietor / Dispatcher",
+          docketMaterialItem: "Screened Penna River Sand",
+          docketMaterialMeta: "Fine Modulus 2.6 · Ready to Load",
+          docketVerifyText: "Verified by Weighbridge",
+          docketExploreRates: "View Materials Ledger",
+
+          familyOwnerTitle: "Erla Ravi, Proprietor",
+          familyOwnerTe: "ఎర్ల రవి, యజమాని",
+          familyCredSub: "Local material supply trusted across Kavali & SPSR Nellore district. Direct yard contact.",
+          tagPrimary: "Primary",
+          tagAlternative: "Alternative",
+
+          materialsTitle: "Materials Ledger & Specifications",
+          materialsSubtitle: "Every material is screened, inspected, and accurately measured before leaving our Kavali yard. Ask today's rate directly via WhatsApp or phone.",
+          tagSignature: "Signature Material",
+          captionSand: "Screened Penna River Sand · Silt-free",
+          mat1Name: "Penna River Sand",
+          mat1Te: " (పెన్నా నది ఇసుక)",
+          mat1Desc: "Directly sourced from the Penna river bed. Professionally screened to eliminate clay lumps, organic debris, and oversized gravel. Premium natural coarse sand ideal for concrete RCC slab casting, beam foundation, plastering, and masonry work.",
+          mat1Specs: "Quality: Screened river sand · Fineness modulus: 2.4 - 2.8 · Zero sea salt",
+          mat1Unit1: "Tractor Load (1.5 - 2 Brass)",
+          mat1Unit2: "6-Wheeler Tipper (3 Brass)",
+          mat1Unit3: "10-Wheeler Lorry (6 - 8 Brass)",
+
+          tagMasonry: "Masonry & Walls",
+          captionBricks: "Table-Moulded Red Bricks & Cement Blocks",
+          mat2Name: "Red Bricks & Cement Blocks",
+          mat2Te: " (ఎరుపు ఇటుకలు · సిమెంట్ బ్లాక్స్)",
+          mat2Desc: "Evenly kiln-burnt table-moulded red clay bricks with crisp edges and distinct ringing bell sound. High-density solid cement blocks and hollow concrete blocks with high compressive strength for load-bearing and partition walls.",
+          mat2Specs: "Red clay standard 9\"×4\"×3\" · Cement blocks 8\" / 6\" / 4\" solid & cured",
+          mat2Unit1: "1,000 Bricks Unit Count",
+          mat2Unit2: "Full Lorry (3,000 - 5,000 Bricks)",
+          mat2Unit3: "Cement Blocks (Per 100 / Lorry)",
+
+          tagAggregates: "Aggregates",
+          captionGravel: "Blue Metal Gravel 6mm / 12mm / 20mm & Pebbles",
+          mat3Name: "Gravel & Pebble Stones",
+          mat3Te: " (కంకర & గులక రాళ్లు)",
+          mat3Desc: "Crusher-broken hard blue metal granite aggregates accurately graded into 6mm (for mosaic/precast), 12mm (for columns/lintels), and 20mm (standard RCC slab casting). Natural river pebble stones for flooring, pathway beds, and drainage filtration.",
+          mat3Specs: "Sizes: 6mm, 12mm, 20mm blue metal · River pebbles · Dust-free",
+          mat3Unit1: "Tractor Load (1.5 - 2 Brass)",
+          mat3Unit2: "Tipper Load (3 - 6 Brass)",
+          mat3Unit3: "Per CFT / Brass (100 CFT)",
+
+          unitsTitle: "Available Dispatches",
+          btnAskRate: "Ask today's rate",
+          rateLiveNote: "Daily fluctuating market rate",
+
+          orderingTitle: "How to Order in 3 Steps",
+          orderingSubtitle: "Direct coordination from yard to construction site with zero middlemen.",
+          step1Title: "Enquire & Specify",
+          step1Desc: "Tell us your required material (Penna sand, bricks, or gravel), approximate quantity, and construction site location via call or WhatsApp.",
+          step2Title: "Confirm Quantity & Rate",
+          step2Desc: "Receive today's transparent per-brass or per-load rate including direct delivery charges. Agree on the dispatch vehicle (tractor or tipper) and arrival schedule.",
+          step3Title: "Delivered to Site",
+          step3Desc: "Loaded at Kavali yard, weighed accurately, and delivered directly to your building plot anywhere in Kavali and surrounding Nellore district towns.",
+
+          deliveryTitle: "Delivery Coverage Across SPSR Nellore District",
+          deliverySubtitle: "Based centrally at Kavali. Fleet of tractors and tippers ensuring prompt delivery right to your construction site gates.",
+          coverageTitle: "Kavali Base & Towns Served",
+          coverageDesc: "We handle immediate dispatches for individual home constructions, commercial sites, road contractors, and layout developments throughout the region.",
+          guaranteeTitle: "Prompt Site Unloading Guarantee:",
+          guaranteeDesc: "Hydraulic tipping trucks ensure quick and clean unloading right where you designate on your plot.",
+          mapNote: "Kavali, SPSR Nellore District, Andhra Pradesh",
+          mapDirections: "Open in Google Maps",
+
+          formHeading: "Get Today's Rate & Place Order",
+          formSubtitle: "Fill the details below. This will build a prefilled WhatsApp message directly for Erla Ravi (99631 92134).",
+          labelName: "Your Name *",
+          labelPhone: "Your Phone Number *",
+          labelMaterial: "Required Material *",
+          labelQuantity: "Quantity & Unit *",
+          labelLocation: "Construction Site / Delivery Location in Nellore Dt. *",
+          labelNotes: "Additional Notes (Optional)",
+          btnSendWhatsApp: "Send Order via WhatsApp",
+          errName: "Please enter your name.",
+          errPhone: "Please enter a valid 10-digit phone number.",
+          errQty: "Please specify quantity.",
+          errLocation: "Please enter your site location.",
+
+          optSand: "Penna River Sand (Screened / పెన్నా నది ఇసుక)",
+          optBricks: "Red Bricks (ఎరుపు ఇటుకలు)",
+          optBlocks: "Cement Blocks (సిమెంట్ బ్లాక్స్)",
+          optGravel20: "Crushed Gravel 20mm (స్లాబ్ కంకర)",
+          optGravel12: "Crushed Gravel 12mm (పిల్లర్ కంకర)",
+          optGravel6: "Crushed Gravel 6mm (చిన్న కంకర)",
+          optPebbles: "River Pebble Stones (గులక రాళ్లు)",
+          optMixed: "Multiple Materials / Mixed Requirement",
+
+          fallbackHeading: "WhatsApp Order Ready",
+          fallbackOpenBtn: "Open WhatsApp Now",
+          fallbackCopyBtn: "Copy Message",
+
+          footerOwnerBio: "Proprietor: Erla Ravi (ఎర్ల రవి). Supplying reliable Penna river sand, bricks, cement blocks, and concrete aggregates for residential, commercial, and government civil works across Kavali and SPSR Nellore district.",
+          footerContactHeading: "Direct Contact",
+          footerLocationHeading: "Yard Location",
+          footerAddressText: "Kavali, SPSR Nellore District, Andhra Pradesh, 524201. Serving Kavali, Allur, Bitragunta, Bogole, Jaladanki, Dagadarthi & surrounding regions.",
+          footerOwnerSignature: "Owner: Erla Ravi (ఎర్ల రవి, యజమాని)",
+
+          mobileCallText: "Call 99631 92134",
+          mobileWaText: "WhatsApp"
+        },
+        te: {
+          navMaterials: "మెటీరియల్స్",
+          navOrdering: "ఆర్డర్ విధానం",
+          navDelivery: "డెలివరీ",
+          navEnquiry: "విచారణ",
+
+          heroLocationBadge: "కావలి యార్డ్ · పెన్నా నది ప్రత్యక్ష సరఫరా",
+          heroTitle: "పెన్నా నది ఇసుక, ఎరుపు ఇటుకలు & కంకర రాళ్లు.",
+          heroTitleTe: "శ్రీ వినేశ్వర మెటీరియల్ సప్లై · కావలి",
+          heroLead: "కావలి నుండి ఎస్పీఎస్ఆర్ నెల్లూరు జిల్లా అంతటా విశ్వసనీయ డెలివరీ. సిల్ట్ లేని సహజ పెన్నా ఇసుక, గట్టి కాల్చిన బట్టీ ఇటుకలు, సిమెంట్ బ్లాక్స్ మరియు క్వారీ కంకర రాళ్లు నిర్మాణానికి సిద్ధంగా ఉన్నాయి.",
+          heroBadgeSand: "100% అసలైన పెన్నా ఇసుక",
+          heroBadgeWeight: "వేబ్రిడ్జ్ ఖచ్చితమైన కొలత",
+          heroBadgeDelivery: "ట్రాక్టర్ & టిప్పర్ల ద్వారా డెలివరీ",
+          ctaCallPrimary: "కాల్ చేయండి: 99631 92134",
+          ctaWhatsApp: "వాట్సాప్‌లో ఆర్డర్ చేయండి",
+
+          stampLoaded: "కావలిలో లోడ్ చేయబడింది",
+          stampSub: "ఎస్పీఎస్ఆర్ నెల్లూరు · పెన్నా నది",
+          docketTitle: "డిస్పాచ్ డాకెట్ (DISPATCH DOCKET)",
+          docketSub: "శ్రీ వినేశ్వర మెటీరియల్ సప్లై · యార్డ్ కావలి",
+          docketSlipNo: "స్లిప్ నం:",
+          docketDateLabel: "రవాణా తేదీ",
+          docketOriginLabel: "ప్రారంభ యార్డ్",
+          docketSignatureLabel: "ముఖ్యమైన సరుకు",
+          docketSignatureVal: "పెన్నా నది ఇసుక (జల్లించినది)",
+          docketVehiclesLabel: "రవాణా వాహనాలు",
+          docketVehiclesVal: "ట్రాక్టర్ / 6-వీలర్ / 10-వీలర్ టిప్పర్",
+          docketProprietorLabel: "యజమాని / డిస్పాచర్",
+          docketMaterialItem: "శుభ్రమైన పెన్నా నది ఇసుక",
+          docketMaterialMeta: "స్వచ్ఛమైన ఇసుక · లోడింగ్‌కు సిద్ధం",
+          docketVerifyText: "వేబ్రిడ్జ్ ద్వారా తనిఖీ చేయబడింది",
+          docketExploreRates: "మెటీరియల్స్ పట్టిక చూడండి",
+
+          familyOwnerTitle: "ఎర్ల రవి, యజమాని",
+          familyOwnerTe: "Erla Ravi, Proprietor",
+          familyCredSub: "కావలి మరియు ఎస్పీఎస్ఆర్ నెల్లూరు జిల్లా అంతటా వేలాది నిర్మాణదారుల నమ్మకం. నేరుగా యార్డ్ సంప్రదింపులు.",
+          tagPrimary: "ప్రధాన నంబర్",
+          tagAlternative: "మరో నంబర్",
+
+          materialsTitle: "నిర్మాణ సామాగ్రి పట్టిక & వివరాలు",
+          materialsSubtitle: "మా కావలి యార్డ్ నుండి ప్రతి మెటీరియల్ క్వాలిటీ పరీక్షించి, ఖచ్చితంగా కొలిచి రవాణా చేయబడుతుంది. నేటి రేటు కోసం వాట్సాప్ లేదా కాల్ చేయండి.",
+          tagSignature: "ప్రత్యేక మెటీరియల్",
+          captionSand: "పెన్నా నది ఇసుక · జల్లించిన శుభ్రమైన ఇసుక",
+          mat1Name: "పెన్నా నది ఇసుక",
+          mat1Te: " (Penna River Sand)",
+          mat1Desc: "సహజమైన పెన్నా నది పరీవాహక ప్రాంతం నుండి తెచ్చిన స్వచ్ఛమైన ఇసుక. సిల్ట్, మట్టి పెళ్లలు మరియు వ్యర్థాలు లేకుండా జల్లించి సిద్ధం చేసిన ప్రీమియం క్వాలిటీ. కాంక్రీట్ స్లాబులు, పిల్లర్లు, ప్లాస్టరింగ్ మరియు ఇటుకల నిర్మాణానికి అత్యుత్తమమైనది.",
+          mat1Specs: "నాణ్యత: జల్లించిన నది ఇసుక · సున్నా ఉప్పు శాతం · బలమైన పట్టు",
+          mat1Unit1: "ట్రాక్టర్ లోడ్ (1.5 - 2 బ్రాస్)",
+          mat1Unit2: "6-వీలర్ టిప్పర్ (3 బ్రాస్)",
+          mat1Unit3: "10-వీలర్ లారీ (6 - 8 బ్రాస్)",
+
+          tagMasonry: "గోడల నిర్మాణం",
+          captionBricks: "బట్టీ కాల్చిన ఎరుపు ఇటుకలు & సిమెంట్ బ్లాక్స్",
+          mat2Name: "ఎరుపు ఇటుకలు · సిమెంట్ బ్లాక్స్",
+          mat2Te: " (Red Bricks & Blocks)",
+          mat2Desc: "సమానంగా కాలిన నాణ్యమైన ఎరుపు బట్టీ ఇటుకలు, చేతితో తాకితే గణగణ శబ్దం వచ్చే దృఢత్వం. లోడ్ మోసే గోడల కోసం అత్యుత్తమ క్యూరింగ్ చేసిన గట్టి సిమెంట్ బ్లాక్స్ మరియు హాలో బ్లాక్స్ ఎల్లప్పుడూ సిద్ధంగా ఉంటాయి.",
+          mat2Specs: "ఎరుపు ఇటుకలు 9\"×4\"×3\" సైజు · సిమెంట్ బ్లాక్స్ 8\" / 6\" / 4\"",
+          mat2Unit1: "1,000 ఇటుకల లెక్కన",
+          mat2Unit2: "పూర్తి లారీ లోడ్ (3,000 - 5,000)",
+          mat2Unit3: "సిమెంట్ బ్లాక్స్ (వందల / లారీ లెక్కన)",
+
+          tagAggregates: "కాంక్రీట్ రాళ్లు",
+          captionGravel: "బ్లూ మెటల్ కంకర 6mm / 12mm / 20mm & గులక రాళ్లు",
+          mat3Name: "కంకర & గులక రాళ్లు",
+          mat3Te: " (Gravel & Pebbles)",
+          mat3Desc: "క్వారీ క్రషర్ల నుండి యంత్రాల ద్వారా విరిగిన స్వచ్ఛమైన బ్లూ గ్రానైట్ కంకర. మోసాయిక్ కోసం 6మిమీ, బీములు-పిల్లర్ల కోసం 12మిమీ, రూఫ్ స్లాబుల కోసం 20మిమీ సైజులు. ఫ్లోరింగ్ మరియు పారే డ్రైనేజీ కోసం నునుపైన నది గులక రాళ్లు.",
+          mat3Specs: "సైజులు: 6మిమీ, 12మిమీ, 20మిమీ బ్లూ మెటల్ · దుమ్ము లేని క్వాలిటీ",
+          mat3Unit1: "ట్రాక్టర్ లోడ్ (1.5 - 2 బ్రాస్)",
+          mat3Unit2: "టిప్పర్ లోడ్ (3 - 6 బ్రాస్)",
+          mat3Unit3: "సి.ఎఫ్.టి / బ్రాస్ (100 CFT) లెక్కన",
+
+          unitsTitle: "లభించే పరిమాణాలు",
+          btnAskRate: "ఈరోజు ధర అడగండి",
+          rateLiveNote: "రోజువారీ మార్కెట్ రేటు ప్రకారం",
+
+          orderingTitle: "కేవలం 3 దశల్లో సులభమైన ఆర్డర్",
+          orderingSubtitle: "ఎలాంటి మధ్యవర్తులు లేకుండా యార్డ్ నుండి నేరుగా మీ సైట్‌కు మెటీరియల్ చేరుతుంది.",
+          step1Title: "విచారించండి & తెలపండి",
+          step1Desc: "మీకు కావలసిన మెటీరియల్ (పెన్నా ఇసుక, ఇటుకలు లేదా కంకర), పరిమాణం మరియు మీ నిర్మాణ స్థలం ఎక్కడుందో కాల్ లేదా వాట్సాప్‌లో మాకు తెలపండి.",
+          step2Title: "పరిమాణం మరియు రేటు నిర్ధారణ",
+          step2Desc: "డెలివరీ ఖర్చులతో సహా ఈరోజు హోల్‌సేల్ రేటును తెలుసుకోండి. వాహనం (ట్రాక్టర్ లేదా టిప్పర్) మరియు వచ్చే సమయాన్ని నిర్ధారించుకోండి.",
+          step3Title: "సైట్‌కు సురక్షిత డెలివరీ",
+          step3Desc: "కావలి యార్డ్ వద్ద ఖచ్చితంగా వేబ్రిడ్జ్ తూకం వేసి, మీ ప్లాట్ వద్దకు నేరుగా హైడ్రాలిక్ అన్‌లోడింగ్ చేయబడుతుంది.",
+
+          deliveryTitle: "కావలి, ఎస్పీఎస్ఆర్ నెల్లూరు జిల్లా అంతటా డెలివరీ",
+          deliverySubtitle: "కావలి ప్రధాన కేంద్రంగా, సొంత ట్రాక్టర్లు మరియు టిప్పర్ల ద్వారా మీ నిర్మాణ స్థలానికే వేగంగా చేరవేస్తాం.",
+          coverageTitle: "కావలి & పరిసర ప్రాంతాలు",
+          coverageDesc: "వ్యక్తిగత ఇళ్ల నిర్మాణాలు, అపార్ట్‌మెంట్లు, వాణిజ్య భవనాలు మరియు లేఅవుట్‌లకు మేము నిరంతరం మెటీరియల్ అందిస్తున్నాం.",
+          guaranteeTitle: "త్వరిత అన్‌లోడింగ్ హామీ:",
+          guaranteeDesc: "హైడ్రాలిక్ టిప్పింగ్ సౌకర్యంతో మీ సైట్‌లో మీరు కోరిన చోట సులభంగా, శుభ్రంగా అన్‌లోడ్ చేస్తాం.",
+          mapNote: "కావలి, ఎస్పీఎస్ఆర్ నెల్లూరు జిల్లా, ఆంధ్రప్రదేశ్",
+          mapDirections: "గూగుల్ మ్యాప్స్‌లో చూడండి",
+
+          formHeading: "ఈరోజు ధర తెలుసుకోండి & ఆర్డర్ ఇవ్వండి",
+          formSubtitle: "క్రింది వివరాలు నమోదు చేయండి. ఇది నేరుగా ఎర్ల రవి (99631 92134) గారి వాట్సాప్‌కు ఆర్డర్ సందేశాన్ని తయారు చేస్తుంది.",
+          labelName: "మీ పేరు *",
+          labelPhone: "మీ ఫోన్ నంబర్ *",
+          labelMaterial: "కావలసిన మెటీరియల్ *",
+          labelQuantity: "పరిమాణం & కొలత *",
+          labelLocation: "నిర్మాణ స్థలం / డెలివరీ ప్రదేశం (నెల్లూరు జిల్లా) *",
+          labelNotes: "ఇతర వివరాలు (ఐచ్ఛికం)",
+          btnSendWhatsApp: "వాట్సాప్ ద్వారా ఆర్డర్ పంపండి",
+          errName: "దయచేసి మీ పేరును నమోదు చేయండి.",
+          errPhone: "దయచేసి సరైన 10 అంకెల ఫోన్ నంబర్ నమోదు చేయండి.",
+          errQty: "దయచేసి పరిమాణం పేర్కొనండి.",
+          errLocation: "దయచేసి మీ నిర్మాణ స్థలం వివరాలు తెలపండి.",
+
+          optSand: "పెన్నా నది ఇసుక (జల్లించినది)",
+          optBricks: "ఎరుపు బట్టీ ఇటుకలు",
+          optBlocks: "సిమెంట్ బ్లాక్స్ (సాలిడ్ / హాలో)",
+          optGravel20: "బ్లూ మెటల్ కంకర 20mm (రూఫ్ స్లాబ్)",
+          optGravel12: "బ్లూ మెటల్ కంకర 12mm (పిల్లర్లు)",
+          optGravel6: "బ్లూ మెటల్ కంకర 6mm (చిన్న కంకర)",
+          optPebbles: "నది గులక రాళ్లు",
+          optMixed: "ఒకటి కంటే ఎక్కువ మెటీరియల్స్",
+
+          fallbackHeading: "వాట్సాప్ సందేశం సిద్ధంగా ఉంది",
+          fallbackOpenBtn: "వాట్సాప్ తెరవండి",
+          fallbackCopyBtn: "సందేశం కాపీ చేయండి",
+
+          footerOwnerBio: "యజమాని: ఎర్ల రవి (Erla Ravi). కావలి మరియు ఎస్పీఎస్ఆర్ నెల్లూరు జిల్లా వ్యాప్తంగా ఇళ్లు, వాణిజ్య భవనాల నిర్మాణాలకు నాణ్యమైన పెన్నా ఇసుక, ఇటుకలు, సిమెంట్ బ్లాక్స్ మరియు కంకర రాళ్ల నమ్మకమైన సరఫరాదారు.",
+          footerContactHeading: "ప్రత్యక్ష సంప్రదింపులు",
+          footerLocationHeading: "యార్డ్ చిరునామా",
+          footerAddressText: "కావలి, ఎస్పీఎస్ఆర్ నెల్లూరు జిల్లా, ఆంధ్రప్రదేశ్, 524201. కావలి, అల్లూరు, బిట్రగుంట, బోగోలు, జలదంకి, దగదర్తి ప్రాంతాలలో సర్వీస్.",
+          footerOwnerSignature: "యజమాని: ఎర్ల రవి, యజమాని (Erla Ravi, Proprietor)",
+
+          mobileCallText: "కాల్ చేయండి: 99631 92134",
+          mobileWaText: "వాట్సాప్"
+        }
+      };
+
+      // -----------------------------------------------------------------------
+      // STATE & LOCAL STORAGE PERSISTENCE
+      // -----------------------------------------------------------------------
+      const STORAGE_KEY = 'svms_lang_pref';
+      let currentLang = 'en';
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'te' || saved === 'en') {
+          currentLang = saved;
+        }
+      } catch (e) {
+        // Fallback gracefully if localStorage restricted
+        console.warn('localStorage not available', e);
+      }
+
+      // Check URL param ?lang=te or ?lang=en (allows direct linking)
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlLang = urlParams.get('lang');
+        if (urlLang === 'te' || urlLang === 'en') {
+          currentLang = urlLang;
+        }
+      } catch (e) {}
+
+      // -----------------------------------------------------------------------
+      // APPLY LANGUAGE TO DOM
+      // -----------------------------------------------------------------------
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {}
+
+        const dict = translations[lang] || translations.en;
+
+        // Update elements with data-i18n attribute
+        const elements = document.querySelectorAll('[data-i18n]');
+        elements.forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Update Toggle Buttons
+        const pillEn = document.getElementById('pillEn');
+        const pillTe = document.getElementById('pillTe');
+        if (pillEn && pillTe) {
+          if (lang === 'te') {
+            pillTe.classList.add('active');
+            pillEn.classList.remove('active');
+          } else {
+            pillEn.classList.add('active');
+            pillTe.classList.remove('active');
+          }
+        }
+
+        // Update Material Links Prefilled Text
+        updateMaterialCardLinks(lang);
+      }
+
+      function updateMaterialCardLinks(lang) {
+        const sandLink = document.querySelector('[data-material="sand"]');
+        const bricksLink = document.querySelector('[data-material="bricks"]');
+        const gravelLink = document.querySelector('[data-material="gravel"]');
+
+        let sandText, bricksText, gravelText;
+        if (lang === 'te') {
+          sandText = encodeURIComponent("నమస్తే రవి గారు, పెన్నా నది ఇసుక ఈరోజు రేటు ఎంత? కావలి/నెల్లూరు డెలివరీ వివరాలు కావాలి.");
+          bricksText = encodeURIComponent("నమస్తే రవి గారు, ఎరుపు ఇటుకలు మరియు సిమెంట్ బ్లాక్స్ ఈరోజు రేటు ఎంత? వివరాలు కావాలి.");
+          gravelText = encodeURIComponent("నమస్తే రవి గారు, కంకర రాళ్లు (6mm/12mm/20mm), గులక రాళ్ల ఈరోజు రేటు ఎంత? కావలి/నెల్లూరు డెలివరీ కావాలి.");
+        } else {
+          sandText = encodeURIComponent("Namaste Ravi garu, what is today's rate for Penna River Sand delivered in Kavali?");
+          bricksText = encodeURIComponent("Namaste Ravi garu, what is today's rate for Red Bricks and Cement Blocks in Kavali?");
+          gravelText = encodeURIComponent("Namaste Ravi garu, what is today's rate for Gravel (6mm/12mm/20mm) and Pebbles in Kavali?");
+        }
+
+        if (sandLink) sandLink.href = 'https://wa.me/919963192134?text=' + sandText;
+        if (bricksLink) bricksLink.href = 'https://wa.me/919963192134?text=' + bricksText;
+        if (gravelLink) gravelLink.href = 'https://wa.me/919963192134?text=' + gravelText;
+      }
 
       // Initialize Live Date on Docket
       function initLiveDocketDate() {
@@ -2435,7 +2820,9 @@
         dateEl.textContent = now.toLocaleDateString('en-IN', options);
       }
 
-      // Form Handling & WhatsApp Message Builder
+      // -----------------------------------------------------------------------
+      // FORM HANDLING & WHATSAPP MESSAGE BUILDER
+      // -----------------------------------------------------------------------
       const form = document.getElementById('orderEnquiryForm');
       const fallbackBox = document.getElementById('fallbackBox');
       const fallbackTextDisplay = document.getElementById('fallbackTextDisplay');
@@ -2449,6 +2836,7 @@
         let valid = true;
 
         if (inputEl.id === 'clientPhone') {
+          // Check for at least 10 digits
           const digits = val.replace(/\D/g, '');
           valid = digits.length >= 10;
         } else if (inputEl.id === 'clientQuantity') {
@@ -2470,6 +2858,7 @@
       }
 
       if (form) {
+        // Clear errors on input
         const nameInput = document.getElementById('clientName');
         const phoneInput = document.getElementById('clientPhone');
         const qtyInput = document.getElementById('clientQuantity');
@@ -2489,6 +2878,7 @@
           const isLocValid = validateField(locInput, document.getElementById('locError'));
 
           if (!isNameValid || !isPhoneValid || !isQtyValid || !isLocValid) {
+            // Focus on first invalid
             const firstError = form.querySelector('.form-input.error');
             if (firstError) firstError.focus();
             return;
@@ -2505,19 +2895,34 @@
           const notesInput = document.getElementById('clientNotes');
           const notes = notesInput ? notesInput.value.trim() : '';
 
-          let message = "Namaste Ravi garu, I need a quote and dispatch details for construction materials.\n" +
-            "• Material: " + material + "\n" +
-            "• Quantity: " + qty + " " + unit + "\n" +
-            "• Delivery Location: " + location + "\n" +
-            "• Customer Name: " + name + "\n" +
-            "• Phone: " + phone;
-          if (notes) {
-            message += "\n• Notes: " + notes;
+          // Construct message based on current language
+          let message = "";
+          if (currentLang === 'te') {
+            message = "నమస్తే రవి గారు, నాకు మెటీరియల్ ఆర్డర్ / ధర వివరాలు కావాలి.\n" +
+              "• మెటీరియల్: " + material + "\n" +
+              "• పరిమాణం: " + qty + " " + unit + "\n" +
+              "• నిర్మాణ స్థలం (డెలివరీ): " + location + "\n" +
+              "• నా పేరు: " + name + "\n" +
+              "• ఫోన్ నంబర్: " + phone;
+            if (notes) {
+              message += "\n• ఇతర వివరాలు: " + notes;
+            }
+          } else {
+            message = "Namaste Ravi garu, I need a quote and dispatch details for construction materials.\n" +
+              "• Material: " + material + "\n" +
+              "• Quantity: " + qty + " " + unit + "\n" +
+              "• Delivery Location: " + location + "\n" +
+              "• Customer Name: " + name + "\n" +
+              "• Phone: " + phone;
+            if (notes) {
+              message += "\n• Notes: " + notes;
+            }
           }
 
           const encodedMsg = encodeURIComponent(message);
           const whatsappUrl = "https://wa.me/919963192134?text=" + encodedMsg;
 
+          // Always display the fallback box so user has certainty
           if (fallbackBox && fallbackTextDisplay && fallbackOpenLink) {
             fallbackTextDisplay.textContent = message;
             fallbackOpenLink.href = whatsappUrl;
@@ -2525,10 +2930,16 @@
             fallbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
 
-          window.open(whatsappUrl, '_blank');
+          // Try opening WhatsApp in new tab
+          const win = window.open(whatsappUrl, '_blank');
+          if (!win || win.closed || typeof win.closed === 'undefined') {
+            // Popup was blocked: fallback link is already displayed visibly!
+            console.info('WhatsApp window popup blocked; fallback link is available');
+          }
         });
       }
 
+      // Copy Fallback Message Button
       if (fallbackCopyBtn) {
         fallbackCopyBtn.addEventListener('click', function () {
           if (!fallbackTextDisplay) return;
@@ -2536,16 +2947,44 @@
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function () {
               const originalText = copyBtnText ? copyBtnText.textContent : 'Copy Message';
-              if (copyBtnText) copyBtnText.textContent = 'Copied!';
+              if (copyBtnText) copyBtnText.textContent = (currentLang === 'te') ? 'కాపీ చేయబడింది!' : 'Copied!';
               setTimeout(function () {
                 if (copyBtnText) copyBtnText.textContent = originalText;
               }, 2500);
+            }).catch(function () {
+              fallbackSelectCopy(fallbackTextDisplay);
             });
+          } else {
+            fallbackSelectCopy(fallbackTextDisplay);
           }
         });
       }
 
+      function fallbackSelectCopy(element) {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        try {
+          document.execCommand('copy');
+          alert((currentLang === 'te') ? 'సందేశం కాపీ చేయబడింది.' : 'Message copied to clipboard.');
+        } catch (err) {}
+      }
+
+      // Language Switcher Button Event
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', function () {
+          const nextLang = (currentLang === 'en') ? 'te' : 'en';
+          applyLanguage(nextLang);
+        });
+      }
+
+      // Initial Setup
       initLiveDocketDate();
+      applyLanguage(currentLang);
+
     })();
   </script>
 </body>
